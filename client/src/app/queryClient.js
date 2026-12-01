@@ -1,3 +1,4 @@
+
 import { QueryClient } from "@tanstack/react-query";
 
 // TODO 3 — Configure the retry policy for all queries.
@@ -8,6 +9,8 @@ export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       // add retry and retryDelay here
+      retry: 1,
+      retryDelay: (attempt) => Math.min(1000 * 2 ** attempt, 30000),
     },
   },
 });
